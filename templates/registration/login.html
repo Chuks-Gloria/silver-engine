@@ -1,0 +1,26 @@
+{% extends "base.html" %}
+{% block title %}Login · CBT School{% endblock %}
+{% block content %}
+<div class="card" style="max-width:420px;margin:24px auto;">
+  <h1 class="center">📚 CBT School</h1>
+  <p class="center muted">Sign in to continue</p>
+  {% if form.errors %}
+    <ul class="errorlist"><li>Wrong username/email or password. Please try again.</li></ul>
+  {% endif %}
+  <form method="post">
+    {% csrf_token %}
+    <div class="field">
+      <label for="{{ form.username.id_for_label }}">Username or Email</label>
+      {{ form.username }}
+    </div>
+    <div class="field">
+      <label for="{{ form.password.id_for_label }}">Password</label>
+      {{ form.password }}
+    </div>
+    <button class="btn" type="submit">Login</button>
+  </form>
+  <p class="center" style="margin-top:16px;">
+    <a href="{% url 'password_reset' %}">Forgot password?</a>
+  </p>
+</div>
+{% endblock %}

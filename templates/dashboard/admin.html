@@ -1,0 +1,28 @@
+{% extends "base.html" %}
+{% block title %}Admin Dashboard{% endblock %}
+{% block content %}
+<h1>Admin Dashboard</h1>
+
+<div class="card">
+  <div class="stat">
+    <div><div class="num">{{ num_teachers }}</div><div class="lbl">Teachers</div></div>
+    <div><div class="num">{{ num_students }}</div><div class="lbl">Students</div></div>
+    <div><div class="num">{{ num_classes }}</div><div class="lbl">Classes</div></div>
+    <div><div class="num">{{ num_subjects }}</div><div class="lbl">Subjects</div></div>
+  </div>
+</div>
+
+<h2>Manage</h2>
+<div class="tiles">
+  <a class="tile" href="{% url 'user_list' %}"><span class="icon">👥</span><span class="label">Users</span><span class="sub">Teachers & students</span></a>
+  <a class="tile" href="{% url 'class_list' %}"><span class="icon">🏫</span><span class="label">Classes</span><span class="sub">JSS1 – SS3</span></a>
+  <a class="tile" href="{% url 'subject_list' %}"><span class="icon">📖</span><span class="label">Subjects</span><span class="sub">Subject list</span></a>
+  <a class="tile" href="{% url 'assignment_list' %}"><span class="icon">🧑‍🏫</span><span class="label">Assignments</span><span class="sub">Teacher → class</span></a>
+</div>
+
+<h2>Quick actions</h2>
+<div class="btn-row">
+  <a class="btn" href="{% url 'teacher_create' %}">➕ Add Teacher</a>
+  <a class="btn" href="{% url 'student_create' %}">➕ Add Student</a>
+</div>
+{% endblock %}

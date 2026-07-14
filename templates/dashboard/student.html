@@ -1,0 +1,18 @@
+{% extends "base.html" %}
+{% block title %}Student Dashboard{% endblock %}
+{% block content %}
+<h1>Welcome, {{ user.full_name }}</h1>
+<div class="card">
+  {% if school_class %}
+    <p>Your class: <span class="badge green">{{ school_class.name }}</span></p>
+  {% else %}
+    <p class="muted">You are not assigned to a class yet. Please ask your admin.</p>
+  {% endif %}
+</div>
+
+<h2>Quick links</h2>
+<div class="tiles">
+  <a class="tile" href="{% url 'password_change' %}"><span class="icon">🔑</span><span class="label">Change Password</span></a>
+</div>
+<p class="muted">Notes, Exams, Results &amp; Attendance are coming in the next steps.</p>
+{% endblock %}

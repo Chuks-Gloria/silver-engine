@@ -1,0 +1,28 @@
+{% extends "base.html" %}
+{% block title %}Classes{% endblock %}
+{% block content %}
+<h1>Classes</h1>
+<a class="btn" href="{% url 'class_create' %}">➕ Add Class</a>
+<div class="card" style="margin-top:12px;padding:0;overflow-x:auto;">
+<table class="table">
+  <thead><tr><th>Class</th><th>Students</th><th></th></tr></thead>
+  <tbody>
+  {% for c in classes %}
+    <tr>
+      <td>{{ c.name }}</td>
+      <td>{{ c.student_count }}</td>
+      <td class="btn-row">
+        <a class="btn small secondary" href="{% url 'class_edit' c.pk %}">Edit</a>
+        <form method="post" action="{% url 'class_delete' c.pk %}" onsubmit="return confirm('Delete {{ c.name }}?');">{% csrf_token %}
+          <button class="btn small danger" type="submit">Delete</button>
+        </form>
+      </td>
+    </tr>
+  {% empty %}
+    <tr><td colspan="3" class="empty">No classes yet. Add JSS1–SS3.</td></tr>
+  {% endfor %}
+  </tbody>
+</table>
+</div>
+<p><a href="{% url 'dashboard' %}">← Back to dashboard</a></p>
+{% endblock %}

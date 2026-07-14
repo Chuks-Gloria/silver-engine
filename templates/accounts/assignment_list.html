@@ -1,0 +1,28 @@
+{% extends "base.html" %}
+{% block title %}Teaching Assignments{% endblock %}
+{% block content %}
+<h1>Teaching Assignments</h1>
+<a class="btn" href="{% url 'assignment_create' %}">➕ Assign Teacher</a>
+<div class="card" style="margin-top:12px;padding:0;overflow-x:auto;">
+<table class="table">
+  <thead><tr><th>Teacher</th><th>Class</th><th>Subject</th><th></th></tr></thead>
+  <tbody>
+  {% for a in assignments %}
+    <tr>
+      <td>{{ a.teacher.full_name }}</td>
+      <td>{{ a.school_class.name }}</td>
+      <td>{{ a.subject.name }}</td>
+      <td>
+        <form method="post" action="{% url 'assignment_delete' a.pk %}" onsubmit="return confirm('Remove this assignment?');">{% csrf_token %}
+          <button class="btn small danger" type="submit">Remove</button>
+        </form>
+      </td>
+    </tr>
+  {% empty %}
+    <tr><td colspan="4" class="empty">No assignments yet.</td></tr>
+  {% endfor %}
+  </tbody>
+</table>
+</div>
+<p><a href="{% url 'dashboard' %}">← Back to dashboard</a></p>
+{% endblock %}

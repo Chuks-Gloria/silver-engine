@@ -1,0 +1,24 @@
+{% extends "base.html" %}
+{% block title %}Teacher Dashboard{% endblock %}
+{% block content %}
+<h1>Welcome, {{ user.full_name }}</h1>
+
+<h2>Your classes &amp; subjects</h2>
+<div class="card">
+  {% if assignments %}
+    <div class="stack">
+      {% for a in assignments %}
+        <div><span class="badge green">{{ a.school_class.name }}</span> {{ a.subject.name }}</div>
+      {% endfor %}
+    </div>
+  {% else %}
+    <p class="muted">You have not been assigned to any class yet. Please ask your admin.</p>
+  {% endif %}
+</div>
+
+<h2>Quick links</h2>
+<div class="tiles">
+  <a class="tile" href="{% url 'password_change' %}"><span class="icon">🔑</span><span class="label">Change Password</span></a>
+</div>
+<p class="muted">Upload Notes, Create Exam, Attendance &amp; Results are coming in the next steps.</p>
+{% endblock %}
