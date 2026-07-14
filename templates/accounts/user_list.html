@@ -1,0 +1,49 @@
+{% extends "base.html" %}
+{% block title %}Users{% endblock %}
+{% block content %}
+<h1>Users</h1>
+<div class="btn-row" style="margin-bottom:12px;">
+  <a class="btn" href="{% url 'teacher_create' %}">➕ Add Teacher</a>
+  <a class="btn" href="{% url 'student_create' %}">➕ Add Student</a>
+</div>
+
+<form method="get" class="card">
+  <div class="pill-row">
+    <a class="pill {% if not role %}active{% endif %}" href="{% url 'user_list' %}">All</a>
+    {% for value, label in roles %}
+      <a class="pill {% if role == value %}active{% endif %}" href="?role={{ value }}">{{ label }}</a>
+    {% endfor %}
+  </div>
+  <div class="field"><input type="text" name="q" value="{{ query }}" placeholder="Search name, username, email"></div>
+  <button class="btn small" type="submit">Search</button>
+</form>
+
+<div class="card" style="padding:0;overflow-x:auto;">
+<table class="table">
+  <thead><tr><th>Name</th><th>Username</th><th>Role</th><th>Class</th><th>Status</th><th></th></tr></thead>
+  <tbody>
+  {% for u in users %}
+    <tr>
+      <td>{{ u.full_name }}</td>
+      <td>{{ u.username }}</td>
+      <td>{{ u.get_role_display }}</td>
+      <td>{% if u.school_class %}{{ u.school_class.name }}{% else %}—{% endif %}</td>
+      <td>{% if u.is_active %}<span class="badge green">Active</span>{% else %}<span class="badge red">Disabled</span>{% endif %}</td>
+      <td class="btn-row">
+        <a class="btn small secondary" href="{% url 'user_edit' u.pk %}">Edit</a>
+        <a class="btn small amber" href="{% url 'user_reset_password' u.pk %}">Reset</a>
+        {% if u != request.user %}
+        <form method="post" action="{% url 'user_toggle_active' u.pk %}">{% csrf_token %}
+          <button class="btn small {% if u.is_active %}danger{% else %}secondary{% endif %}" type="submit">{% if u.is_active %}Disable{% else %}Enable{% endif %}</button>
+        </form>
+        {% endif %}
+      </td>
+    </tr>
+  {% empty %}
+    <tr><td colspan="6" class="empty">No users found.</td></tr>
+  {% endfor %}
+  </tbody>
+</table>
+</div>
+<p><a href="{% url 'dashboard' %}">← Back to dashboard</a></p>
+{% endblock %}
